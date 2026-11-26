@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Прогулка от первого лица по 3D-модели медиазала №140.">
+  <meta name="theme-color" content="#141614">
+  <title>Медиацентр 140 — 3D-прогулка</title>
+  <link rel="stylesheet" href="./room.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body data-mode="walk">
+  <header class="bar">
+    <div class="identity"><span class="room-id" aria-hidden="true">140</span><div><h1>Медиацентр</h1><div class="subtitle">3D-прогулка</div></div></div>
+    <nav class="modes" aria-label="Режим просмотра">
+      <button type="button" id="walk" aria-pressed="true" disabled>Прогулка</button>
+      <button type="button" id="orbit" aria-pressed="false" disabled>Вид сверху</button>
+    </nav>
+    <button type="button" id="help" class="quiet">Управление</button>
+  </header>
+  <main class="viewer" id="viewer">
+    <canvas id="room" aria-label="Интерактивная модель медиазала" tabindex="0"></canvas>
+    <div class="poster" aria-hidden="true"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <span class="crosshair" aria-hidden="true"></span>
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow">Комната 140</p>
+      <h2 id="welcome-title">Прогулка<br>по медиазалу</h2>
+      <p id="load-status" role="status">Загружаю модель…</p>
+      <button type="button" id="enter" class="primary" disabled>Начать прогулку</button>
+      <button type="button" id="retry" class="quiet" hidden>Повторить загрузку</button>
+    </section>
+    <div id="tour-actions" class="tour-actions" hidden>
+      <nav class="spots" aria-label="Точки обзора">
+        <button type="button" data-view="table">К столу</button>
+        <button type="button" data-view="media">К экрану</button>
+        <button type="button" data-view="sofa">К дивану</button>
+      </nav>
+      <button type="button" id="reset" class="quiet reset">На старт</button>
+    </div>
+    <div class="pad" id="pad" aria-label="Кнопки перемещения">
+      <button type="button" data-key="KeyW" aria-label="Вперёд">↑</button>
+      <button type="button" data-key="KeyA" aria-label="Влево">←</button>
+      <button type="button" data-key="KeyS" aria-label="Назад">↓</button>
+      <button type="button" data-key="KeyD" aria-label="Вправо">→</button>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="hint" id="hint" aria-live="polite">Загрузка интерактивной сцены</div>
+    <span class="dimensions">9,92 × 9,48 м</span>
+  </footer>
+  <dialog id="controls">
+    <button type="button" id="close-help" class="close" aria-label="Закрыть">×</button>
+    <h2>Как осмотреть зал</h2>
+    <dl>
+      <dt>Движение</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> или стрелки. На телефоне используй кнопки движения.</dd>
+      <dt>Взгляд</dt><dd>Двигай мышь во время прогулки. Можно зажать кнопку мыши и перетащить или провести пальцем по модели.</dd>
+      <dt>Вид сверху</dt><dd>Перетаскивай модель для вращения. Колёсико мыши или жест двумя пальцами меняет масштаб.</dd>
+      <dt>Освободить курсор</dt><dd><kbd>Esc</kbd></dd>
+    </dl>
+  </dialog>
+  <script type="module" src="./room.mjs"></script>
+</body>
+</html>
